@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chip Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Chip Designer</h1>
+    <div>
+      <button id="exportBtn" class="btn">Export Design</button>
+      <button id="importBtn" class="btn">Import Design</button>
+      <button id="simulateBtn" class="btn">Run Simulation</button>
+      <input type="file" id="fileInput" accept="application/json" style="display:none" />
+    </div>
+  </header>
+  <main class="main">
+    <section class="toolbar" id="toolbar">
+      <h2>Components</h2>
+      <div class="component" draggable="true" data-type="AND">AND Gate</div>
+      <div class="component" draggable="true" data-type="OR">OR Gate</div>
+      <div class="component" draggable="true" data-type="NOT">NOT Gate</div>
+      <div class="component" draggable="true" data-type="INPUT">Input Pin</div>
+      <div class="component" draggable="true" data-type="OUTPUT">Output Pin</div>
+      <div class="component" draggable="true" data-type="RESISTOR">Resistor</div>
+      <div class="component" draggable="true" data-type="CAPACITOR">Capacitor</div>
+      <div class="component" draggable="true" data-type="MCU">Microcontroller</div>
+    </section>
+    <section class="canvas-container">
+      <canvas id="designCanvas"></canvas>
+    </section>
+    <section class="properties" id="properties">
+      <h2>Properties</h2>
+      <div id="propContent">Select a component to edit.</div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
