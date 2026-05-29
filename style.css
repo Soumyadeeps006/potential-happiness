@@ -1,0 +1,99 @@
+/* style.css - Premium UI for Chip Designer */
+/* Variables for theme */
+:root {
+  --bg-color: #0a0a0a;
+  --panel-bg: rgba(255,255,255,0.08);
+  --accent: #00bcd4;
+  --text: #e0e0e0;
+  --border: rgba(255,255,255,0.12);
+  --radius: 12px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --blur: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+}
+
+body {
+  background: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(var(--blur));
+  box-shadow: var(--shadow);
+}
+
+.header h1 {font-weight: 600; font-size: 1.5rem;}
+
+.btn {
+  background: var(--accent);
+  border: none;
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover {transform: scale(1.05); box-shadow: var(--shadow);}
+
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.toolbar {
+  width: 200px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(var(--blur));
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.toolbar .component {
+  background: rgba(255,255,255,0.1);
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: grab;
+  transition: background 0.2s;
+}
+.toolbar .component:hover {background: rgba(255,255,255,0.2);}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  background: rgba(255,255,255,0.03);
+}
+#designCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.properties {
+  width: 250px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(var(--blur));
+  border-left: 1px solid var(--border);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* Micro‑animations */
+@keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+.header, .toolbar, .properties {animation: fadeIn 0.5s ease forwards;}
